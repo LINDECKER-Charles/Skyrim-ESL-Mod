@@ -87,14 +87,14 @@
   },
   "$defs": {
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-    "pluginName": { "type": "string", "pattern": "^[^\\\\/]+\\.(esp|esm|esl)$" },
+    "pluginName": { "type": "string", "pattern": "^[^\\\\/]+\\.[eE][sS][pPmMlL]$" },
     "plugin": {
       "type": "object",
       "additionalProperties": false,
       "required": ["file", "path", "sha256", "new_records", "conversion"],
       "properties": {
         "file": { "description": "Plugin name, unchanged by the conversion.", "$ref": "#/$defs/pluginName" },
-        "path": { "description": "Path inside the archive, with forward slashes.", "type": "string", "pattern": "^[^\\\\]+\\.(esp|esm|esl)$" },
+        "path": { "description": "Path inside the archive, with forward slashes.", "type": "string", "pattern": "^[^\\\\]+\\.[eE][sS][pPmMlL]$" },
         "sha256": { "description": "SHA-256 of the original plugin.", "$ref": "#/$defs/sha256" },
         "new_records": { "description": "Records the plugin adds (not overrides).", "type": "integer", "minimum": 0 },
         "conversion": {
