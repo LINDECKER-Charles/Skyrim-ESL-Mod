@@ -1,17 +1,18 @@
 # Skyrim ESL Mod
 
-ESL conversion recipes for Skyrim Special Edition mods: everything needed to turn a mod's plugins into light
-plugins, and to check the result, **without a single file of the mod itself**.
+ESL-flagging recipes for Skyrim Special Edition mods: which plugins can become ESPFE (ESL-flagged `.esp`) and
+how to check the result, **without a single file of the mod itself**.
 
-A load order caps at 254 full plugins. Light plugins share one slot, so converting the eligible ones frees room
-for a large modlist. Each conversion is recorded here so anyone can reproduce it from their own download.
+A load order caps at 254 full plugins. Light plugins share one slot, so flagging the eligible ones frees room
+for a large modlist. Only the ESL flag changes: names and FormIDs stay as the author made them, so patches and
+saves keep working. Each decision is recorded here so anyone can reproduce it from their own download.
 
 ## What is here, what is not
 
 | In the repository | Never in the repository |
 |---|---|
-| One recipe per mod: exact download, every plugin's hash and conversion, FormID maps | Plugins, archives, BSA, meshes, textures, sounds, scripts of any mod |
-| The conversion method and the tools | Converted plugins: they are derived from the mod |
+| One recipe per mod: exact download, every plugin's hash and verdict | Plugins, archives, BSA, meshes, textures, sounds, scripts of any mod |
+| The method and the tools | Flagged plugins: they are derived from the mod |
 | | Anything from the game |
 
 Mods belong to their authors. Download them from their page, under their terms.
@@ -33,11 +34,10 @@ A recipe whose hashes do not match was built from another version of the mod: do
 ```
 mods/<slug>/              one folder per mod
   recipe.toml             the recipe (format: schema/recipe.schema.json)
-  <plugin>.csv            old→new FormID map, for a compacted plugin
 mods/_template/           starting point for a new recipe
 schema/                   JSON Schema of recipe.toml
 tools/esl.py              plugin inspection and recipe drafting
-docs/                     conversion method
+docs/                     flagging method
 local/                    your mods and conversions, ignored by git
 ```
 

@@ -6,7 +6,7 @@ Your working copy of the mods. Git ignores everything here except this file: mod
 local/
 ├── downloads/          archives exactly as downloaded (source.file in each recipe)
 ├── original/<slug>/    plugins extracted from the archive, never modified
-└── converted/<slug>/   converted plugins (and renamed assets), ready to install in MO2
+└── converted/<slug>/   ESL-flagged plugins, ready to install in MO2
 ```
 
 `<slug>` is the recipe folder name in `mods/`.
