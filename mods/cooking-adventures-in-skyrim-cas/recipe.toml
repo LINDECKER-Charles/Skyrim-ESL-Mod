@@ -2,7 +2,7 @@
 schema = 1
 notes = """
 CookingAdventuresInSkyrim.esp (main plugin): its 1293 new records would fit 0x800-0xFFF after compaction,
-but it adds 10 new interior CELL records, so it stays a full plugin under the repository rule.
+but it adds 10 new CELL records, so it stays a full plugin under the repository rule.
 The optional plugins listed as flag or compact are not converted yet.
 """
 
