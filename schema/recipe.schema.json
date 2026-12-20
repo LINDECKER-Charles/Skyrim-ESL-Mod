@@ -91,7 +91,7 @@
       }
     },
     "status": {
-      "description": "pending: listed, not converted yet. converted: done, not checked in game. tested: checked in game. ineligible: kept as a full plugin (reason on each plugin).",
+      "description": "pending: analysed, not converted yet (planned conversion, no results). converted: done, results recorded, not checked in game. tested: checked in game. ineligible: every plugin kept as a full plugin (reason on each).",
       "enum": [
         "pending",
         "converted",
@@ -188,6 +188,27 @@
           "tested"
         ]
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "converted",
+              "tested"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plugins": {
+            "items": {
+              "$ref": "#/$defs/convertedPlugin"
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -258,6 +279,28 @@
           "if": {
             "properties": {
               "conversion": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ]
+    },
+    "convertedPlugin": {
+      "description": "A plugin of a recipe whose status is converted or tested: results are known.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/plugin"
+        },
+        {
+          "if": {
+            "properties": {
+              "conversion": {
                 "enum": [
                   "flag",
                   "compact"
@@ -297,20 +340,6 @@
           "then": {
             "required": [
               "output_sha256"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "conversion": {
-                "const": "none"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "reason"
             ]
           }
         }
