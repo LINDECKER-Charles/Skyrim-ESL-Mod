@@ -140,10 +140,26 @@ def inspect(path: Path) -> PluginReport:
     return inspect_bytes(path.name, path.read_bytes())
 
 
+
+def _light_verdict(report: PluginReport, new_ids: list[int]) -> tuple[str, str]:
+    """An already flagged plugin can still hold object IDs the engine truncates: report them, never hide them."""
+    floor = EXTENDED_LIGHT_MIN if report.header_version == "1.71" else LEGACY_LIGHT_MIN
+    outside = [i for i in new_ids if not floor <= i <= LIGHT_MAX]
+    if outside:
+        return "light-out-of-range", (
+            f"ESL-flagged, but {len(outside)} of {len(new_ids)} new records have object IDs outside "
+            f"{floor:06X}-{LIGHT_MAX:06X} for header {report.header_version} ({min(outside):06X}-{max(outside):06X}): "
+            "check the plugin in xEdit"
+        )
+    if new_ids and min(new_ids) < LEGACY_LIGHT_MIN:
+        return "light", f"already ESL-flagged; object IDs from {min(new_ids):06X} need header 1.71 (Skyrim SE 1.6.1130+)"
+    return "light", "already ESL-flagged"
+
+
 def _verdict(report: PluginReport, new_ids: list[int]) -> tuple[str, str]:
     """light: shipped flagged. flag: the ESL flag alone is enough. none: stays a full plugin, with every reason."""
     if report.light_flag:
-        return "light", "already ESL-flagged"
+        return _light_verdict(report, new_ids)
     low, high = (min(new_ids), max(new_ids)) if new_ids else (None, None)
     blockers = []
     if report.new_world_records:
@@ -300,6 +316,8 @@ def _plugin_fields(path: str, report: PluginReport) -> list[tuple[str, object]]:
     ]
     if report.verdict == "light":
         return fields + [("conversion", "native"), ("header", report.header_version)]
+    if report.verdict == "light-out-of-range":
+        return fields + [("conversion", "native"), ("header", report.header_version), ("reason", report.reason)]
     if report.verdict == "none":
         return fields + [("conversion", "none"), ("reason", report.reason)]
     return fields + [("conversion", "flag"), ("status", "pending"), ("reason", report.reason)]
@@ -307,7 +325,7 @@ def _plugin_fields(path: str, report: PluginReport) -> list[tuple[str, object]]:
 
 def _notes(reports: list[PluginReport]) -> str | None:
     extended = sorted(
-        r.file for r in reports if (r.verdict == "light" and r.header_version == "1.71") or r.verdict == "flag-1.71"
+        r.file for r in reports if (r.light_flag and r.header_version == "1.71") or r.verdict == "flag-1.71"
     )
     if not extended:
         return None
