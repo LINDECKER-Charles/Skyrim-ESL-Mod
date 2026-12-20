@@ -1,0 +1,32 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+notes = """
+Flag only, FormIDs unchanged, so the FaceGen shipped by the mod still matches. Pandorable's pages (for example
+Black-Briar Ladies, mod 33731) allow turning her mods to ESL for personal use; this recipe ships no file.
+"""
+
+[mod]
+name = "Pandorable's Devoted Dames - Aranea Eola Senna"
+author = "Pandorable"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/59531"
+
+[source]
+file = "PAN_DevotedDames SE-59531-1-0-1638658274.rar"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/59531?tab=files&file_id=246662"
+version = "1.0"
+sha256 = "272347520871a17e17a6dde6e6b1a7c05e38a6a600bb21a03d670f089591ef68"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "PAN_DevotedDames.esp"
+path = "00 Data/PAN_DevotedDames.esp"
+sha256 = "4da3f38d04d6391b81ca15ffea5f460832ea76e6912c6c9f1d646e4912d27c3a"
+new_records = 7
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "b35dd06d7a92c20dd75fae284b40b3fc39e41dda47c00cf75022249bb3cb1019"
+reason = "object IDs 000D62-000D68 already in range for header 1.70"
