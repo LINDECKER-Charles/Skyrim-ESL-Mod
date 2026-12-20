@@ -1,0 +1,51 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+notes = """
+RaceMenuMorphsCOCO.esp ships in two install options, byte for byte identical. Its scripts look up 0x801 and
+0x802 with Game.GetFormFromFile by plugin name: the flag leaves those object IDs unchanged.
+"""
+
+[mod]
+name = "COCO Body (3BBB) SE"
+author = "COCO"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/62052"
+
+[source]
+file = "COCO Body 3BBB SE Ultimate-62052-6-8-1642349089.zip"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/62052?tab=files&file_id=257250"
+version = "6.8"
+sha256 = "77132e9cb863682f58daa6510f411d26ed327f992ca8cdef6685f2c5320f3e89"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "COCO3BBB.esp"
+path = "10a_HavokObjectSMP_coco/COCO3BBB.esp"
+sha256 = "f925450d5416f896bf6e055e3c8805fff41067b542718e69bd8109fd1ca33b34"
+new_records = 72
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "RaceMenuMorphsCOCO.esp"
+path = "10a_HavokObjectSMP_coco/RaceMenuMorphsCOCO.esp"
+sha256 = "94f7d8b7228be3bcfbd2ef005d2269bd9a1aff4ef93c376a2c289484b2010e6a"
+new_records = 3
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "0963622b2e21088d03f82e224cbe490c60abcaa2797ffc75946c605f8346e409"
+reason = "object IDs 000800-000804 already in range for header 1.70"
+
+[[plugins]]
+file = "RaceMenuMorphsCOCO.esp"
+path = "10b_racemenu_coco/RaceMenuMorphsCOCO.esp"
+sha256 = "94f7d8b7228be3bcfbd2ef005d2269bd9a1aff4ef93c376a2c289484b2010e6a"
+new_records = 3
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "0963622b2e21088d03f82e224cbe490c60abcaa2797ffc75946c605f8346e409"
+reason = "object IDs 000800-000804 already in range for header 1.70"
