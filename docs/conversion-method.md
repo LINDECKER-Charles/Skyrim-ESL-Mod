@@ -33,6 +33,12 @@ Keep a plugin as a full plugin (`conversion: none`, with a `reason`) when:
 
 ## Conversion types
 
+`python tools/esl.py inspect <plugin>` gives each plugin's verdict.
+
+### `native`
+
+The author already ships the plugin ESL-flagged. Nothing to do; the recipe records it so nobody checks again.
+
 ### `flag`
 
 The new records already sit in the light range. Only the header flag changes: FormIDs, dependents and assets
