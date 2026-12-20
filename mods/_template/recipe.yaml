@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+# Copy this folder to mods/<mod-slug>/ and fill every field.
+# Field reference: schema/recipe.schema.json.
+schema: 1
+
+mod:
+  name: Example Mod
+  author: Example Author
+  url: https://www.nexusmods.com/skyrimspecialedition/mods/0
+
+# The exact download the conversion was built from.
+source:
+  file: Example Mod-0-1-2-3-1700000000.7z
+  version: 1.2.3
+  sha256: "0000000000000000000000000000000000000000000000000000000000000000"   # optional
+
+environment:
+  game: 1.6.1170
+  tools:
+    - SSEEdit 4.1.5f
+
+status: pending   # pending | converted | tested | ineligible
+
+plugins:
+  # Flag only: the plugin already fits the light range, only the header flag changes.
+  - file: ExampleMod.esp
+    sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    new_records: 312
+    conversion: flag          # flag | compact | remap | none
+    header: "1.70"            # "1.70": 0x800-0xFFF, any runtime. "1.71": extended range, 1.6.1130+
+    output_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+
+  # Compacted: FormIDs renumbered, so everything that names them must follow (see affects / assets).
+  # - file: ExampleMod - Extra.esp
+  #   sha256: ...
+  #   new_records: 1450
+  #   conversion: compact
+  #   header: "1.70"
+  #   formid_map: ExampleMod - Extra.csv
+  #   output_sha256: ...
+
+  # Kept as a full plugin.
+  # - file: ExampleMod - Worldspace.esp
+  #   sha256: ...
+  #   new_records: 640
+  #   conversion: none
+  #   reason: adds new CELL records
+
+# Compaction only: plugins of other mods mastering a compacted plugin.
+# affects:
+#   - plugin: SomePatch.esp
+#     mod: some-patch           # slug in mods/, or the mod page URL
+
+# Compaction only: files of this mod named after, or referring to, renumbered FormIDs.
+# assets:
+#   - path: meshes/actors/character/facegendata/facegeom/ExampleMod - Extra.esp/00000d62.nif
+#     change: renamed
+#     to: meshes/actors/character/facegendata/facegeom/ExampleMod - Extra.esp/00000812.nif
+#   - path: SKSE/Plugins/ExampleMod_DISTR.ini
+#     change: edited
+
+# Required once status is tested.
+# tested:
+#   date: 2026-01-31
+#   notes: New game, reached Whiterun, NPCs and items present.
