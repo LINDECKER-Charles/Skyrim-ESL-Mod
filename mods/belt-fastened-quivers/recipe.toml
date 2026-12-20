@@ -1,0 +1,28 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+
+[mod]
+name = "Belt-Fastened Quivers"
+author = "Chesko and Ninivekha"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/1182"
+
+[source]
+file = "Belt-Fastened Quivers 1.3 SE-1182-1-3SE.zip"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/1182?tab=files&file_id=1160"
+version = "1.3SE"
+sha256 = "be3a762a37425e64ffca661266985c22762957e43ae9c972da56935cf1a33835"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "beltfastenedquivers.esp"
+path = "beltfastenedquivers.esp"
+sha256 = "bdbb5c766740a8ddcddb4a418befe788738fa136dc9e38a4832254567dc0d187"
+new_records = 0
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "f6afcc588baacacc4c94451ff4a664243c66d207b5a2685b54df3dab1b4cbce1"
+reason = "no new records"
