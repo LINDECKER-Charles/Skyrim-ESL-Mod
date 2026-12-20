@@ -1,0 +1,57 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+
+[mod]
+name = "More Plantable Plants for Creation Club"
+author = "MaskedRPGFan"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/70819"
+
+[source]
+file = "More Plantable Plants for Creation Club-70819-2-0-0-1661635617.zip"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/70819?tab=files&file_id=310906"
+version = "2.0.0"
+sha256 = "7e62ed7fe1a6cfcc7e8226e2ce3a4edc717d5909d15a6bcb3b11fd1579173549"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "More Plantable Plants for Creation Club - Bittercup.esp"
+path = "00_Core/More Plantable Plants for Creation Club - Bittercup.esp"
+sha256 = "1c12c432d10a0b07b2e22ab9d0e80cc7f812ecf67dc93dc12ec8b859d32acde0"
+new_records = 2
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "More Plantable Plants for Creation Club - Rare Curios.esp"
+path = "00_Core/More Plantable Plants for Creation Club - Rare Curios.esp"
+sha256 = "3cce0325c01c09e68599b53e1e6773c3778bac42e689c498f6061857cdfe3b0b"
+new_records = 67
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "More Plantable Plants for Creation Club - Saints and Seducers.esp"
+path = "00_Core/More Plantable Plants for Creation Club - Saints and Seducers.esp"
+sha256 = "74890d479ac20da0ce32d21f088682038f420ee8709efb7164d1ed0ef5c502f2"
+new_records = 6
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "More Plantable Plants for Creation Club - The Cause.esp"
+path = "00_Core/More Plantable Plants for Creation Club - The Cause.esp"
+sha256 = "b9d344bd09668f8de5865f1db8d10a08b4f05df45cae4cf5d647d6cf06a31982"
+new_records = 3
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "More Plantable Plants for Creation Club - Bittercup - CACO.esp"
+path = "01_Patches/More Plantable Plants for Creation Club - Bittercup - CACO.esp"
+sha256 = "9d218afd17c755c05941e3d43be5c0a13a31ad67b2935b101ce9c4c40f7587ae"
+new_records = 2
+conversion = "native"
+header = "1.70"
