@@ -5,9 +5,11 @@ téléchargement. Voir `README.md` et `docs/conversion-method.md`.
 
 - Jamais de fichier de mod ni du jeu dans git (plugins, archives, BSA, assets, plugins convertis) : tout vit dans
   `local/` (gitignoré). Le `.gitignore` bloque aussi leurs extensions partout dans le dépôt.
-- Une recette = `mods/<slug>/recipe.yaml`, conforme à `schema/recipe.schema.json`. Partir de `mods/_template/`.
-  `<slug>` : nom du mod en kebab-case. Hashes SHA-256 entre guillemets (YAML lit un hash tout en chiffres comme
-  un entier).
+- Une recette = `mods/<slug>/recipe.toml`, conforme à `schema/recipe.schema.json`, générée par
+  `python tools/esl.py scaffold <archive> --game <version> --write` puis relue. En TOML, les clés de premier
+  niveau (`notes`) précèdent la première `[table]`.
+- Les `.meta` de MO2 contiennent des URLs CDN signées et l'identifiant Nexus de l'utilisateur : n'en reprendre
+  que l'ID du mod et du fichier (`?tab=files&file_id=`).
 - Docs et recettes publiques en anglais.
 - Aucun chemin machine, profil MO2 ni ordre de chargement personnel dans les fichiers versionnés.
 - Toute règle d'éligibilité ESL (plage d'object IDs, version d'en-tête, CELL) se vérifie contre une source (xEdit,
@@ -21,6 +23,7 @@ Carte `chemin → scope` (Conventional Commits en français).
 |---|---|
 | `mods/<slug>/**` | `recettes` — nommer le mod dans la description |
 | `mods/_template/**`, `schema/**` | `schema` |
+| `tools/**` | `outils` |
 | `README.md`, `local/README.md` | `readme` |
 | `docs/**` | `methode` |
 | `CLAUDE.md` | `projet` |
