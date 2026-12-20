@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/LINDECKER-Charles/Skyrim-ESL-Mod/schema/recipe.schema.json",
   "title": "ESL conversion recipe",
-  "description": "What one mod download contains and how each of its plugins becomes a light plugin, precisely enough for anyone holding the same download to reproduce it.",
+  "description": "What one mod download contains and which of its plugins become ESPFE (ESL-flagged, name and FormIDs unchanged), precisely enough for anyone holding the same download to reproduce it.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "mod", "source", "environment", "plugins"],
@@ -53,33 +53,6 @@
       "minItems": 1,
       "items": { "$ref": "#/$defs/plugin" }
     },
-    "affects": {
-      "description": "Plugins from other mods that master a compacted plugin and must be rewritten to follow its new FormIDs.",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["plugin", "mod"],
-        "properties": {
-          "plugin": { "$ref": "#/$defs/pluginName" },
-          "mod": { "description": "Slug of the recipe in mods/, or the mod page URL.", "type": "string", "minLength": 1 }
-        }
-      }
-    },
-    "assets": {
-      "description": "Files of this mod (FaceGen, voice, SEQ, INI/JSON configs) renamed or edited to follow a compaction.",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["path", "change"],
-        "properties": {
-          "path": { "description": "Path relative to the mod root.", "type": "string", "minLength": 1 },
-          "change": { "enum": ["renamed", "edited"] },
-          "to": { "description": "New path, for a renamed file.", "type": "string" }
-        }
-      }
-    },
     "notes": {
       "description": "What a user of this recipe should know: runtime requirements, in-game checks, caveats.",
       "type": "string"
@@ -98,23 +71,22 @@
         "sha256": { "description": "SHA-256 of the original plugin.", "$ref": "#/$defs/sha256" },
         "new_records": { "description": "Records the plugin adds (not overrides).", "type": "integer", "minimum": 0 },
         "conversion": {
-          "description": "native: already light as shipped. flag: set the ESL flag, nothing else changes. compact: renumber FormIDs into the light range, then flag. remap: not flagged, rewritten to follow a compacted master. none: stays a full plugin.",
-          "enum": ["native", "flag", "compact", "remap", "none"]
+          "description": "native: already light as shipped. flag: set the ESL flag, nothing else changes. none: stays a full plugin (FormIDs are never renumbered).",
+          "enum": ["native", "flag", "none"]
         },
         "reason": { "description": "Why the plugin gets this conversion. Required for none.", "type": "string", "minLength": 1 },
         "status": {
-          "description": "Progress of a flag, compact or remap conversion. pending: planned. converted: done, results recorded. tested: checked in game.",
+          "description": "Progress of a flag conversion. pending: planned. converted: done, results recorded. tested: checked in game.",
           "enum": ["pending", "converted", "tested"]
         },
         "header": { "description": "HEDR version of the plugin as shipped (native) or of the result. 1.70: object IDs 0x800-0xFFF, every SE runtime. 1.71: extended range below 0x800, 1.6.1130+ (or BEES on 1.5.97-1.6.659).", "enum": ["1.70", "1.71"] },
-        "formid_map": { "description": "CSV old,new object ID map in this folder, for a compacted plugin.", "type": "string", "pattern": "^[^\\\\/]+\\.csv$" },
-        "output_sha256": { "description": "SHA-256 of the converted plugin.", "$ref": "#/$defs/sha256" }
+        "output_sha256": { "description": "SHA-256 of the flagged plugin.", "$ref": "#/$defs/sha256" }
       },
       "allOf": [
         {
-          "if": { "properties": { "conversion": { "enum": ["flag", "compact", "remap"] } } },
+          "if": { "properties": { "conversion": { "const": "flag" } } },
           "then": { "required": ["status"] },
-          "else": { "not": { "anyOf": [{ "required": ["status"] }, { "required": ["output_sha256"] }, { "required": ["formid_map"] }] } }
+          "else": { "not": { "anyOf": [{ "required": ["status"] }, { "required": ["output_sha256"] }] } }
         },
         {
           "if": { "properties": { "conversion": { "const": "none" } } },
@@ -126,15 +98,7 @@
         },
         {
           "if": { "required": ["status"], "properties": { "status": { "enum": ["converted", "tested"] } } },
-          "then": { "required": ["output_sha256"] }
-        },
-        {
-          "if": { "required": ["status"], "properties": { "status": { "enum": ["converted", "tested"] }, "conversion": { "enum": ["flag", "compact"] } } },
-          "then": { "required": ["header"] }
-        },
-        {
-          "if": { "required": ["status"], "properties": { "status": { "enum": ["converted", "tested"] }, "conversion": { "const": "compact" } } },
-          "then": { "required": ["formid_map"] }
+          "then": { "required": ["header", "output_sha256"] }
         }
       ]
     }

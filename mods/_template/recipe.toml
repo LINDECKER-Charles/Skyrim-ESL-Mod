@@ -23,9 +23,9 @@ sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 game = "1.7.104"
 tools = ["tools/esl.py"]
 
-# conversion: native | flag | compact | remap | none
-# status (flag, compact, remap): pending | converted | tested
-# header, output_sha256 and formid_map (compact) are results: required once converted.
+# conversion: native (shipped flagged) | flag (ESL flag only, name and FormIDs unchanged) | none (stays full)
+# status (flag): pending | converted | tested
+# header and output_sha256 are results: required once converted.
 
 [[plugins]]
 file = "ExampleMod.esp"
@@ -50,9 +50,8 @@ file = "ExampleMod - Extra.esp"
 path = "Optional/ExampleMod - Extra.esp"
 sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 new_records = 1450
-conversion = "compact"
-status = "pending"
-reason = "object IDs 001A3F-004C10 outside the light range"
+conversion = "none"
+reason = "object IDs 001A3F-004C10 outside the light range (only FormID compaction would fit them)"
 
 [[plugins]]
 file = "ExampleMod - Worldspace.esp"
@@ -61,13 +60,3 @@ sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 new_records = 640
 conversion = "none"
 reason = "adds 2 new CELL records"
-
-# Compaction only: plugins of other mods mastering a compacted plugin.
-# [[affects]]
-# plugin = "SomePatch.esp"
-# mod = "some-patch"
-
-# Compaction only: files named after, or referring to, renumbered FormIDs.
-# [[assets]]
-# path = "SKSE/Plugins/ExampleMod_DISTR.ini"
-# change = "edited"
