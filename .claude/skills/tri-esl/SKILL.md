@@ -144,6 +144,10 @@ Pour chaque version retenue, le rapport doit dire ce qu'elle coûte :
 Écris-le dans `local/tri-esl-<slug>.md`, gitignoré, en français comme les autres notes locales. Il décrit le pack
 personnel : aucun de ses éléments ne va dans un fichier versionné.
 
+Reporte aussi chaque plugin « Reste complet » dans `local/non-flaggables.md`. C'est la trace cumulée, toutes listes
+confondues, de ce qui ne passe pas sans compactage : une ligne par plugin avec le mod, le numéro Nexus et la raison.
+Ne crée pas de doublon si le plugin y est déjà.
+
 ```markdown
 # Tri ESL — <séparateur ou nom de la liste>
 
@@ -194,5 +198,13 @@ manque les pages titrées autrement. Une clé dans `search_truncated` affaiblit 
 ## 7. Répondre
 
 Commence par le bilan chiffré et les actions : ce qu'il faut réinstaller autrement, ce qu'on peut flagger, les
-anomalies. Donne le chemin du rapport. Ne lance aucune conversion sans accord. Le flag se pose par une recette
-(`python tools/esl.py scaffold <archive> --game <version> --write`), puis la conversion se fait dans `local/converted/`.
+anomalies. Donne le chemin du rapport. Ne lance aucune conversion sans accord.
+
+Une fois l'accord donné, le flag passe par une recette versionnée, sans aucun fichier de mod dans git :
+
+1. `python tools/esl.py scaffold <archive> --game <version> --write` écrit `mods/<slug>/recipe.toml` ; relis-la et
+   complète les `TODO`.
+2. `python tools/esl.py flag mods/<slug>/recipe.toml --archive <archive> --record` écrit les plugins flaggés dans
+   `local/converted/<slug>/` et note leur hash dans la recette.
+3. L'installation dans MO2 suit `local/README.md` : un mod `<Mod> - ESL` placé juste au-dessus de l'original dans
+   `modlist.txt`, avec MO2 fermé (il réécrit ses fichiers de profil en quittant).
