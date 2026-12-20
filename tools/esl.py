@@ -141,22 +141,26 @@ def inspect(path: Path) -> PluginReport:
 
 
 def _verdict(report: PluginReport, new_ids: list[int]) -> tuple[str, str]:
+    """light: shipped flagged. flag: the ESL flag alone is enough. none: stays a full plugin, with every reason."""
     if report.light_flag:
         return "light", "already ESL-flagged"
+    low, high = (min(new_ids), max(new_ids)) if new_ids else (None, None)
+    blockers = []
     if report.new_world_records:
         found = " and ".join(f"{n} new {t} record{'s' if n > 1 else ''}" for t, n in sorted(report.new_world_records.items()))
-        return "none", f"adds {found}"
+        blockers.append(f"adds {found}")
     capacity = LIGHT_MAX - EXTENDED_LIGHT_MIN + 1
     if len(new_ids) > capacity:
-        return "none", f"{len(new_ids)} new records, above the light capacity ({capacity})"
+        blockers.append(f"{len(new_ids)} new records, above the light capacity ({capacity})")
+    elif new_ids and (high > LIGHT_MAX or low < EXTENDED_LIGHT_MIN):
+        blockers.append(f"object IDs {low:06X}-{high:06X} outside the light range (only FormID compaction would fit them)")
+    if blockers:
+        return "none", "; ".join(blockers)
     if not new_ids:
         return "flag", "no new records"
-    low, high = min(new_ids), max(new_ids)
-    if high > LIGHT_MAX or low < EXTENDED_LIGHT_MIN:
-        return "compact", f"object IDs {low:06X}-{high:06X} outside the light range"
     if low >= LEGACY_LIGHT_MIN or report.header_version == "1.71":
         return "flag", f"object IDs {low:06X}-{high:06X} already in range for header {report.header_version}"
-    return "flag-1.71", f"object IDs from {low:06X}: needs header 1.71 (1.6.1130+) or compaction to 0x800+"
+    return "flag-1.71", f"object IDs from {low:06X}: needs header 1.71 (Skyrim SE 1.6.1130+)"
 
 
 # --------------------------------------------------------------------------- archives
@@ -298,8 +302,7 @@ def _plugin_fields(path: str, report: PluginReport) -> list[tuple[str, object]]:
         return fields + [("conversion", "native"), ("header", report.header_version)]
     if report.verdict == "none":
         return fields + [("conversion", "none"), ("reason", report.reason)]
-    conversion = "compact" if report.verdict == "compact" else "flag"
-    return fields + [("conversion", conversion), ("status", "pending"), ("reason", report.reason)]
+    return fields + [("conversion", "flag"), ("status", "pending"), ("reason", report.reason)]
 
 
 def _notes(reports: list[PluginReport]) -> str | None:
@@ -367,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
     p_scaffold.add_argument("--write", action="store_true", help="save to mods/<slug>/recipe.toml (never overwrites)")
 
     args = parser.parse_args(argv)
-    sys.stdout.reconfigure(encoding="utf-8")  # recipes and plugin names are UTF-8, whatever the console code page
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")  # UTF-8 and LF, whatever the console
     try:
         if args.command == "inspect":
             reports = [inspect(p) for p in args.plugins]
