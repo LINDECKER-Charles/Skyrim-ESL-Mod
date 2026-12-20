@@ -29,6 +29,10 @@
 *.esl.save.*
 *.bak
 
+# Python caches
+__pycache__/
+*.py[cod]
+
 # Machine-specific settings
 *.local.json
 *.local.yaml
