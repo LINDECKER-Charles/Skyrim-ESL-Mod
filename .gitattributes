@@ -1,2 +1,21 @@
 # Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+
+# xEdit scripts and Windows batch files stay CRLF for the tools that run them
+*.pas text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Never committed (see .gitignore), declared binary as a second guard
+*.esp binary
+*.esm binary
+*.esl binary
+*.bsa binary
+*.pex binary
+*.nif binary
+*.dds binary
+*.fuz binary
+*.7z binary
+*.zip binary
+*.rar binary
+*.png binary

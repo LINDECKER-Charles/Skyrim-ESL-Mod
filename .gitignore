@@ -1,0 +1,42 @@
+# Local workspace: downloaded archives, original and converted plugins.
+# Only its README is tracked so the folder exists after a clone.
+/local/*
+!/local/README.md
+
+# Mod and game content must never be committed, wherever it lands.
+*.esp
+*.esm
+*.esl
+*.bsa
+*.ba2
+*.pex
+*.nif
+*.tri
+*.dds
+*.fuz
+*.xwm
+*.wav
+*.hkx
+*.seq
+*.7z
+*.zip
+*.rar
+*.fomod
+
+# xEdit side files
+*.esp.save.*
+*.esm.save.*
+*.esl.save.*
+*.bak
+
+# Machine-specific settings
+*.local.json
+*.local.yaml
+
+# OS / editors
+Thumbs.db
+desktop.ini
+.DS_Store
+.vs/
+.vscode/
+.idea/
