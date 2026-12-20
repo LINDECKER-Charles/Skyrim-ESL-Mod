@@ -10,8 +10,8 @@ for a large modlist. Each conversion is recorded here so anyone can reproduce it
 
 | In the repository | Never in the repository |
 |---|---|
-| One recipe per mod: exact source file, hashes, conversion type, FormID map | Plugins, archives, BSA, meshes, textures, sounds, scripts of any mod |
-| The conversion method and its pitfalls | Converted plugins: they are derived from the mod |
+| One recipe per mod: exact download, every plugin's hash and conversion, FormID maps | Plugins, archives, BSA, meshes, textures, sounds, scripts of any mod |
+| The conversion method and the tools | Converted plugins: they are derived from the mod |
 | | Anything from the game |
 
 Mods belong to their authors. Download them from their page, under their terms.
@@ -19,8 +19,8 @@ Mods belong to their authors. Download them from their page, under their terms.
 ## Use a recipe
 
 1. Clone the repository.
-2. Open `mods/<slug>/recipe.yaml`, download the exact `source.file` from `mod.url` into `local/downloads/`.
-3. Extract its plugins into `local/original/<slug>/` and check their SHA-256 against the recipe.
+2. Open `mods/<slug>/recipe.toml`, download the exact `source.file` from `source.url` into `local/downloads/`.
+3. Extract the plugins (`path` in the recipe) into `local/original/<slug>/` and check their SHA-256.
 4. Apply the conversion the recipe describes (see [the method](docs/conversion-method.md)), output to
    `local/converted/<slug>/`, and compare it with `output_sha256`. A mismatch with matching inputs points to a
    different tool version: note it in an issue.
@@ -32,19 +32,32 @@ A recipe whose hashes do not match was built from another version of the mod: do
 
 ```
 mods/<slug>/              one folder per mod
-  recipe.yaml             the recipe (format: schema/recipe.schema.json)
+  recipe.toml             the recipe (format: schema/recipe.schema.json)
   <plugin>.csv            old→new FormID map, for a compacted plugin
 mods/_template/           starting point for a new recipe
-schema/                   JSON Schema of recipe.yaml
+schema/                   JSON Schema of recipe.toml
+tools/esl.py              plugin inspection and recipe drafting
 docs/                     conversion method
 local/                    your mods and conversions, ignored by git
 ```
 
 ## Add a recipe
 
-1. Copy `mods/_template/` to `mods/<slug>/` (`<slug>`: the mod name in kebab-case).
-2. Fill `recipe.yaml`. Editors with YAML language support validate it against the schema as you type.
-3. Set `status: tested` only after the checks in [the method](docs/conversion-method.md#checks-before-tested).
+The tools need Python 3.11+, nothing else.
+
+1. Draft the recipe from the mod archive:
+   ```
+   python tools/esl.py scaffold "local/downloads/<archive>" --game <SkyrimSE.exe version> --write
+   ```
+   It lists every plugin of the archive, installer options included, with its hash and verdict, and writes
+   `mods/<slug>/recipe.toml`. With Mod Organizer's `<archive>.meta` next to the archive, the Nexus links and
+   version are filled in too. `mods/_template/recipe.toml` shows every field.
+2. Review the verdicts, fill any `TODO`, then convert.
+3. Set a plugin's `status = "tested"` only after the checks in
+   [the method](docs/conversion-method.md#checks-before-tested).
+
+To check single plugins: `python tools/esl.py inspect <plugin> ...`. Editors with TOML schema support
+(e.g. Even Better TOML) validate a recipe as you type.
 
 ## License
 
