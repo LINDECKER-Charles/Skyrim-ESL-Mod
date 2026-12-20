@@ -1,12 +1,12 @@
 #:schema ../../schema/recipe.schema.json
 schema = 1
 notes = """
-CookingAdventuresInSkyrim.esp (main plugin): its 1293 new records would fit 0x800-0xFFF after compaction,
-but it adds 10 new CELL records, so it stays a full plugin under the repository rule.
-The optional plugins listed as flag or compact are not converted yet.
+CookingAdventuresInSkyrim.esp (main plugin) stays a full plugin. Its new records are numbered up to 0x5C34,
+beyond the light range: only FormID compaction could move them, and that would break patches mastering it,
+files named after its FormIDs (such as the separate "CAS NPC Tintmask Fix" files) and saves. It also adds
+10 new CELL records.
 No ESL version exists on Nexus, from the author or anyone else (checked 2026-12-20).
-The separate optional files "CAS NPC Tintmask Fix" (and its Dragonborn variant) target CAS NPC faces:
-review them before any compaction.
+The optional plugins listed as flag are not converted yet.
 """
 
 [mod]
@@ -29,9 +29,8 @@ file = "[CAS]DragonbornExpansion.esp"
 path = "CAS All in One Installer/[CAS]DragonbornExpansion.esp"
 sha256 = "e8854b9e712e114576c16b898b874d430d55bc17955da3bffa7bb5eed824e2c4"
 new_records = 82
-conversion = "compact"
-status = "pending"
-reason = "object IDs 0036C8-0094EB outside the light range"
+conversion = "none"
+reason = "object IDs 0036C8-0094EB outside the light range (only FormID compaction would fit them)"
 
 [[plugins]]
 file = "[CAS]GourmetHideout.esp"
@@ -39,7 +38,7 @@ path = "CAS All in One Installer/[CAS]GourmetHideout.esp"
 sha256 = "0144c799aa3859aeecfc8b536cd9bed2d670bba2cefe1743224965db3bd4eaa6"
 new_records = 1123
 conversion = "none"
-reason = "adds 1 new CELL record"
+reason = "adds 1 new CELL record; object IDs 000D69-003F53 outside the light range (only FormID compaction would fit them)"
 
 [[plugins]]
 file = "[CAS]Implementation.esp"
@@ -99,4 +98,4 @@ path = "CAS All in One Installer/CookingAdventuresInSkyrim.esp"
 sha256 = "9e36964e3de700d5f81a55c42add858740553c5c63c5ad352cdbdfce3badfc10"
 new_records = 1293
 conversion = "none"
-reason = "adds 10 new CELL records"
+reason = "adds 10 new CELL records; object IDs 000D61-005C34 outside the light range (only FormID compaction would fit them)"
