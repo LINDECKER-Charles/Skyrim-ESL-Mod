@@ -172,23 +172,37 @@ def _bsdtar() -> str:
     raise ToolError("no bsdtar found to read this archive: extract it and use `inspect` on its plugins")
 
 
-def read_members(archive: Path, wanted) -> dict[str, bytes]:
-    """Return {path inside the archive: bytes} for every member whose path satisfies `wanted`."""
+def _case_insensitive_glob(suffix: str) -> str:
+    return "*" + "".join(f"[{c.lower()}{c.upper()}]" if c.isalpha() else c for c in suffix)
+
+
+def _only_unmatched_patterns(stderr: str) -> bool:
+    """bsdtar fails when an --include pattern matches nothing: that only means no such file."""
+    lines = [line for line in stderr.splitlines() if line.strip()]
+    benign = ("Not found in archive", "Error exit delayed from previous errors")
+    return bool(lines) and all(line.rstrip().endswith(benign) for line in lines)
+
+
+def read_members(archive: Path, suffixes: tuple[str, ...]) -> dict[str, bytes]:
+    """Return {path inside the archive: bytes} for every member whose path ends with one of `suffixes`, any case."""
+    def wanted(name: str) -> bool:
+        return name.lower().replace("\\", "/").endswith(suffixes)
+
     if zipfile.is_zipfile(archive):
         with zipfile.ZipFile(archive) as z:
             return {n: z.read(n) for n in z.namelist() if not n.endswith("/") and wanted(n)}
-    tar = _bsdtar()
-    listing = subprocess.run([tar, "-tf", str(archive)], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if listing.returncode != 0:
-        raise ToolError(f"cannot list {archive.name}: {listing.stderr.strip()}")
-    names = [n for n in listing.stdout.splitlines() if n and not n.endswith("/") and wanted(n)]
-    if not names:
-        return {}
+    # bsdtar reads member names given as arguments as glob patterns and in the console code page:
+    # select with --include patterns instead, then read the extracted tree.
+    command = [_bsdtar(), "-xf", str(archive)]
+    for suffix in suffixes:
+        command += ["--include", _case_insensitive_glob(suffix)]
     with tempfile.TemporaryDirectory(prefix="esl-") as tmp:
-        extract = subprocess.run([tar, "-xf", str(archive), "-C", tmp, *names], capture_output=True, text=True)
-        if extract.returncode != 0:
-            raise ToolError(f"cannot extract {archive.name}: {extract.stderr.strip()}")
-        return {n: (Path(tmp) / n).read_bytes() for n in names}
+        result = subprocess.run([*command, "-C", tmp], capture_output=True, text=True, errors="replace")
+        if result.returncode != 0 and not _only_unmatched_patterns(result.stderr):
+            raise ToolError(f"cannot extract {archive.name}: {result.stderr.strip()}")
+        root = Path(tmp)
+        files = (f.relative_to(root).as_posix() for f in root.rglob("*") if f.is_file())
+        return {name: (root / name).read_bytes() for name in files if wanted(name)}
 
 
 def _sha256_file(path: Path) -> str:
@@ -226,7 +240,7 @@ def _mo2_meta(archive: Path) -> dict[str, str]:
 
 
 def _fomod_info(archive: Path) -> dict[str, str]:
-    members = read_members(archive, lambda n: n.lower().replace("\\", "/").endswith("fomod/info.xml"))
+    members = read_members(archive, ("fomod/info.xml",))
     if not members:
         return {}
     raw = next(iter(members.values()))
@@ -299,7 +313,7 @@ def _notes(reports: list[PluginReport]) -> str | None:
 
 def scaffold(archive: Path, game: str) -> tuple[str, str]:
     """Return (slug, recipe TOML) for an archive."""
-    plugins = read_members(archive, lambda n: n.lower().endswith(PLUGIN_SUFFIXES))
+    plugins = read_members(archive, PLUGIN_SUFFIXES)
     if not plugins:
         raise ToolError(f"{archive.name}: no plugin inside")
     reports = [(p.replace("\\", "/"), inspect_bytes(PurePosixPath(p.replace("\\", "/")).name, d)) for p, d in plugins.items()]
@@ -353,6 +367,7 @@ def main(argv: list[str] | None = None) -> int:
     p_scaffold.add_argument("--write", action="store_true", help="save to mods/<slug>/recipe.toml (never overwrites)")
 
     args = parser.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")  # recipes and plugin names are UTF-8, whatever the console code page
     try:
         if args.command == "inspect":
             reports = [inspect(p) for p in args.plugins]
