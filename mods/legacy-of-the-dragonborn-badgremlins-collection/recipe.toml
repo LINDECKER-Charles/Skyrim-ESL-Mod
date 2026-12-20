@@ -1,0 +1,28 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+
+[mod]
+name = "Legacy of the Dragonborn BadGremlins Collection"
+author = "BadGremlin"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/15092"
+
+[source]
+file = "MERGED ALL 4 BSA VERSION-15092-SE1.7z"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/15092?tab=files&file_id=46133"
+version = "SE1"
+sha256 = "eceef437668130ce2194003a84dd1d7f866e171474f91335371606ba87f309e6"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "BGCollectables.esp"
+path = "BGcollectablesAll4bsaSE/BGCollectables.esp"
+sha256 = "49238416e632075f5eea6a670c13a75348ff69261fee824fbe6e2b02b1e88ab3"
+new_records = 163
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "e378f6bb6a0462a3a53050df3f105501cf0128c3b3e593f31b40a399c846d1b8"
+reason = "object IDs 000800-0008A6 already in range for header 1.70"
