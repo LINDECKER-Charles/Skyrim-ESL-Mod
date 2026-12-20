@@ -1,7 +1,11 @@
 # Skyrim ESL Mod
 
-Recettes de conversion ESL (light plugins) de mods Skyrim SE, rejouables par n'importe qui depuis son propre
+Recettes de flag ESL (ESPFE) de mods Skyrim SE, rejouables par n'importe qui depuis son propre
 téléchargement. Voir `README.md` et `docs/conversion-method.md`.
+
+- Flag ESL seul : le plugin garde son nom `.esp` et tous ses FormIDs. Jamais de renommage en `.esl` ni de
+  compactage (il casserait patchs, FaceGen, voix, configs et sauvegardes) : un plugin hors plage reste complet
+  (`conversion = "none"`).
 
 - Jamais de fichier de mod ni du jeu dans git (plugins, archives, BSA, assets, plugins convertis) : tout vit dans
   `local/` (gitignoré). Le `.gitignore` bloque aussi leurs extensions partout dans le dépôt.
