@@ -140,6 +140,16 @@ def inspect(path: Path) -> PluginReport:
     return inspect_bytes(path.name, path.read_bytes())
 
 
+def read_masters(path: Path) -> list[str]:
+    """Masters from the TES4 header alone, without reading the records."""
+    with path.open("rb") as fh:
+        head = fh.read(HEADER_SIZE)
+        try:
+            size = RECORD_HEADER.unpack_from(head, 0)[1]
+            return _read_header(head + fh.read(size))[2]
+        except struct.error as exc:
+            raise ToolError(f"{path.name}: truncated header") from exc
+
 
 def _light_verdict(report: PluginReport, new_ids: list[int]) -> tuple[str, str]:
     """An already flagged plugin can still hold object IDs the engine truncates: report them, never hide them."""
