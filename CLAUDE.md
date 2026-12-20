@@ -16,6 +16,8 @@ téléchargement. Voir `README.md` et `docs/conversion-method.md`.
   que l'ID du mod et du fichier (`?tab=files&file_id=`).
 - Docs et recettes publiques en anglais.
 - Aucun chemin machine, profil MO2 ni ordre de chargement personnel dans les fichiers versionnés.
+- Tri ESL d'une liste de mods MO2 : skill `tri-esl` (`.claude/skills/tri-esl/`), outil `tools/triage.py` ; le rapport
+  va dans `local/`.
 - Toute règle d'éligibilité ESL (plage d'object IDs, version d'en-tête, CELL) se vérifie contre une source (xEdit,
   UESP, page du mod) avant d'être écrite.
 
@@ -31,4 +33,5 @@ Carte `chemin → scope` (Conventional Commits en français).
 | `README.md`, `local/README.md` | `readme` |
 | `docs/**` | `methode` |
 | `CLAUDE.md` | `projet` |
+| `.claude/skills/**` | `skills` |
 | `.gitignore`, `.gitattributes`, `LICENSE` | `chore` (sans scope) |
