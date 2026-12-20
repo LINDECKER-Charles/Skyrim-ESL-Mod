@@ -1,0 +1,90 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+notes = "Header 1.71 (extended light range): needs Skyrim SE 1.6.1130+, or BEES on 1.5.97-1.6.659: Gourmet.esp, GourmetSurvival.esp, GourmetTables.esp."
+
+[mod]
+name = "Gourmet - A Cooking Overhaul"
+author = "Simon Magus"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/96876"
+
+[source]
+file = "Gourmet - A Cooking Overhaul 96876 1.2.0 2026-06-23T03-21Z eVtX7JwHC.7z"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/96876?tab=files&file_id=767021"
+version = "1.2.0"
+sha256 = "30a6072f921ac39250a669c9d4c422d90812cea2945fa684116b2e91ea587765"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "GourmetTables.esp"
+path = "main tables/GourmetTables.esp"
+sha256 = "c834a5eb7511ddfc0437565b136ea58bd5201ef9abf5ca3b496cca3a9720f48f"
+new_records = 88
+conversion = "native"
+header = "1.71"
+
+[[plugins]]
+file = "Gourmet.esp"
+path = "main/Gourmet.esp"
+sha256 = "813bbc2e270cba3db018abc586cb3659a9d54f26ce98bdcee95a220ee0969b61"
+new_records = 556
+conversion = "native"
+header = "1.71"
+
+[[plugins]]
+file = "GourmetAdamantBard.esp"
+path = "module bard/GourmetAdamantBard.esp"
+sha256 = "ced13560859cae66225bb0ac4c892e9dc456298b1eeb8151cebe63abadd84e19"
+new_records = 0
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "GourmetECSS.esp"
+path = "module ecss/GourmetECSS.esp"
+sha256 = "4afd307b62e06be9ac11f9ad25d7fc381634aaa67aaa2fac58f8674dddffecfd"
+new_records = 6
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "GourmetFishing.esp"
+path = "module fishing/GourmetFishing.esp"
+sha256 = "e2f0887606ecbc2f68b78212e085697950653681d86808b13790ee016904cd43"
+new_records = 51
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "GourmetMysticism.esp"
+path = "module mysticism/GourmetMysticism.esp"
+sha256 = "bb67a9320b5c1ebe90d78578e10806ff88ec6f53fde40fd43c3b19f74ca0669f"
+new_records = 0
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "GourmetHandtoHand.esp"
+path = "module punch punch punch/GourmetHandtoHand.esp"
+sha256 = "c34cdf9d7fb43189ab5044a7348c68933ac2efaccd4cae401f01b3682abced4b"
+new_records = 0
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "GourmetSurvival.esp"
+path = "module survival/GourmetSurvival.esp"
+sha256 = "dd80743cb6765a835662810880a9e1e1132573c615d6adc13837f2d30d79f70c"
+new_records = 33
+conversion = "native"
+header = "1.71"
+
+[[plugins]]
+file = "GourmetUSSEP.esp"
+path = "module ussep/GourmetUSSEP.esp"
+sha256 = "123f6278577719fedffab320b27c324effd20713371a36df4e7d9762962bc24f"
+new_records = 29
+conversion = "native"
+header = "1.70"
