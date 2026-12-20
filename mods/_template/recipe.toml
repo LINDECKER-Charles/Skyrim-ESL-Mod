@@ -1,0 +1,73 @@
+#:schema ../../schema/recipe.schema.json
+# Copy this folder to mods/<mod-slug>/ and describe every plugin of the download.
+# Field reference: schema/recipe.schema.json. Plugin facts come from `python tools/esl.py inspect <plugin>`.
+schema = 1
+# Top-level keys must come before the first [table].
+notes = """
+Optional: runtime requirements, in-game checks, caveats.
+"""
+
+[mod]
+name = "Example Mod"
+author = "Example Author"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/0"
+
+# The exact download. url: public file page, never a signed download link.
+[source]
+file = "Example Mod-0-1-2-3-1700000000.7z"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/0?tab=files&file_id=0"
+version = "1.2.3"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+# conversion: native | flag | compact | remap | none
+# status (flag, compact, remap): pending | converted | tested
+# header, output_sha256 and formid_map (compact) are results: required once converted.
+
+[[plugins]]
+file = "ExampleMod.esp"
+path = "Main/ExampleMod.esp"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+new_records = 312
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+
+[[plugins]]
+file = "ExampleMod - Patch.esp"
+path = "Optional/ExampleMod - Patch.esp"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+new_records = 6
+conversion = "native"
+header = "1.70"
+
+[[plugins]]
+file = "ExampleMod - Extra.esp"
+path = "Optional/ExampleMod - Extra.esp"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+new_records = 1450
+conversion = "compact"
+status = "pending"
+reason = "object IDs 001A3F-004C10 outside the light range"
+
+[[plugins]]
+file = "ExampleMod - Worldspace.esp"
+path = "Optional/ExampleMod - Worldspace.esp"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+new_records = 640
+conversion = "none"
+reason = "adds 2 new CELL records"
+
+# Compaction only: plugins of other mods mastering a compacted plugin.
+# [[affects]]
+# plugin = "SomePatch.esp"
+# mod = "some-patch"
+
+# Compaction only: files named after, or referring to, renumbered FormIDs.
+# [[assets]]
+# path = "SKSE/Plugins/ExampleMod_DISTR.ini"
+# change = "edited"
