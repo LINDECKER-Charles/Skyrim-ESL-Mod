@@ -21,11 +21,14 @@ Mods belong to their authors. Download them from their page, under their terms.
 
 1. Clone the repository.
 2. Open `mods/<slug>/recipe.toml`, download the exact `source.file` from `source.url` into `local/downloads/`.
-3. Extract the plugins (`path` in the recipe) into `local/original/<slug>/` and check their SHA-256.
-4. Apply the conversion the recipe describes (see [the method](docs/conversion-method.md)), output to
-   `local/converted/<slug>/`, and compare it with `output_sha256`. A mismatch with matching inputs points to a
-   different tool version: note it in an issue.
-5. Install the converted folder in MO2 after the original mod ([how](local/README.md#installing-a-conversion-in-mo2)).
+3. Apply it:
+   ```
+   python tools/esl.py flag mods/<slug>/recipe.toml --archive "local/downloads/<source.file>"
+   ```
+   It reads the plugins from the archive and refuses any whose SHA-256 differs from the recipe. It sets the ESL
+   flag on the `flag` plugins and checks that only that bit changed. Results go to `local/converted/<slug>/<path>`.
+   It stops if a result differs from `output_sha256`; with matching inputs, that points to a tool bug, worth an issue.
+4. Install the converted plugin in MO2 after the original mod ([how](local/README.md#installing-a-conversion-in-mo2)).
 
 A recipe whose hashes do not match was built from another version of the mod: do not apply it.
 
@@ -54,7 +57,8 @@ The tools need Python 3.11+, nothing else.
    It lists every plugin of the archive, installer options included, with its hash and verdict, and writes
    `mods/<slug>/recipe.toml`. With Mod Organizer's `<archive>.meta` next to the archive, the Nexus links and
    version are filled in too. `mods/_template/recipe.toml` shows every field.
-2. Review the verdicts, fill any `TODO`, then convert.
+2. Review the verdicts, fill any `TODO`, then convert with `flag … --record`: it marks each flagged plugin
+   `converted` in the recipe, with its header and `output_sha256`.
 3. Set a plugin's `status = "tested"` only after the checks in
    [the method](docs/conversion-method.md#checks-before-tested).
 
