@@ -36,7 +36,8 @@ Keep a plugin as a full plugin (`conversion: none`, with a `reason`) when:
 ### `flag`
 
 The new records already sit in the light range. Only the header flag changes: FormIDs, dependents and assets
-are untouched. This is the safe case, and the result is byte-for-byte reproducible.
+are untouched. This is the safe case. The result is expected to be identical from one machine to another:
+`output_sha256` checks it, until a first recipe has proven it across machines and xEdit versions.
 
 ### `compact`
 
