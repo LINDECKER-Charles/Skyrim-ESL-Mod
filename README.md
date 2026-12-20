@@ -37,6 +37,8 @@ mods/<slug>/              one folder per mod
 mods/_template/           starting point for a new recipe
 schema/                   JSON Schema of recipe.toml
 tools/esl.py              plugin inspection and recipe drafting
+tools/triage.py           ESL triage of a Mod Organizer 2 instance
+.claude/skills/tri-esl/   agent skill running the same triage, with its report template
 docs/                     flagging method
 local/                    your mods and conversions, ignored by git
 ```
@@ -58,6 +60,26 @@ The tools need Python 3.11+, nothing else.
 
 To check single plugins: `python tools/esl.py inspect <plugin> ...`. Editors with TOML schema support
 (e.g. Even Better TOML) validate a recipe as you type.
+
+## Triage a Mod Organizer 2 modlist
+
+To find which mods of an existing modlist are worth a recipe:
+
+```
+python tools/triage.py --instance "<MO2 instance>" --separator "<separator>" --out triage.json
+```
+
+For every plugin of those mods, it reports:
+- the verdict;
+- whether the installed copy matches the archive it came from;
+- the ESL-flagged variants that archive ships, such as FOMOD options;
+- the plugins that use it as a master;
+- the other mods that ship a plugin of the same name, and which one Mod Organizer serves;
+- for a plugin whose FormIDs could change, the files of the modlist that name it: configs (SPID, KID, BOS, JSON),
+  Papyrus sources, FaceGen, voice, SEQ.
+
+Unless you pass `--no-nexus`, it also lists the Nexus files and pages that mention an ESL version. Those are leads
+to read, not answers. `--mods-file` or plain folder names replace `--separator`.
 
 ## License
 
