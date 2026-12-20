@@ -1,0 +1,28 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+
+[mod]
+name = "Craftable Lockpicks"
+author = "charizardwithatwist"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/3385"
+
+[source]
+file = "Craftable Lockpicks Option - 15-3385-1-0.rar"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/3385?tab=files&file_id=5525"
+version = "1.0"
+sha256 = "bf8363edb88d79ed1f1e75b2f5b4633a0ddc3a8cacab9f6d73df1c940e20e394"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "Craftable Locpicks - 15.esp"
+path = "Data/Craftable Locpicks - 15.esp"
+sha256 = "a3a9b92d4753df4f4954cbf481bf5f9b9ce514eb830c662e524cbebd77780079"
+new_records = 1
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "c9e1999a68476ec3d64218815692ff438093a784403c3f6aeb2a6e887cdd7a49"
+reason = "object IDs 000D61-000D61 already in range for header 1.70"
