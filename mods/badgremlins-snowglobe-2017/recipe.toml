@@ -1,0 +1,28 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+
+[mod]
+name = "BadGremlins Snowglobe 2017"
+author = "BadGremlin"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/14119"
+
+[source]
+file = "BadGremlins 2017 Snowglobe-14119-1-1.7z"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/14119?tab=files&file_id=41495"
+version = "1.1"
+sha256 = "44d3c146c409ecb9f54ab00465263c55f2b46352d97de2712b4662bdc1bf6305"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "BGsnowglobe2017SE.esp"
+path = "BG2017SnowglobeSE/BGsnowglobe2017SE.esp"
+sha256 = "bac91ce8a800879824b5a2f6cfb41c531e0caa01d3a2b08692acc71e37542bc6"
+new_records = 2
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "b2c8085d98254a7438c9560e7ffba96d1e99294f1a877f8e0c0c2a302c650a71"
+reason = "object IDs 000D61-000D62 already in range for header 1.70"
