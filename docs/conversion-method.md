@@ -38,6 +38,9 @@ A plugin stays a full plugin (`conversion = "none"`, with a `reason`) when:
 
 The author already ships the plugin ESL-flagged. Nothing to do; the recipe records it so nobody checks again.
 
+A flagged plugin can still hold new records outside the range for its header: the tool reports it as
+`light-out-of-range`, and the recipe keeps a `reason`. Look for a fixed release of the mod before using it.
+
 ### `flag`
 
 The new records already sit in the light range. Only the header flag changes: FormIDs, dependents and assets
