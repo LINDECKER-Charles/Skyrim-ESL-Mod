@@ -1,4 +1,4 @@
-# ESL conversion method
+# ESL flagging method
 
 ## Why light plugins
 
@@ -6,12 +6,14 @@ A full plugin (`.esm`, `.esp`) takes one load-order slot, `00` to `FD`: 254 at m
 Light plugins all share slot `FE`, which holds up to 4096 of them. A plugin is light when its file header
 carries the ESL flag. An `.esp` with that flag (an "ESPFE") keeps its name, so plugins mastering it still find it.
 
-**Never rename `.esp` to `.esl`**: dependents reference masters by file name.
+**This repository only sets the ESL flag.** The plugin keeps its `.esp` name and every FormID: patches, files
+named after FormIDs and saves keep working. It never renames to `.esl` (dependents reference masters by file
+name) and never renumbers FormIDs (see [why](#why-no-compaction)).
 
 ## Eligibility
 
-A light plugin addresses its new records with a 12-bit object ID, so the records it **adds** must fit a range.
-Records that only override another plugin's records do not count.
+A light plugin addresses its new records with a 12-bit object ID, so the records it **adds** must already be
+numbered inside the light range. Records that only override another plugin's records do not count.
 
 | Header (HEDR) | Object IDs | New records | Runtime |
 |---|---|---|---|
@@ -20,16 +22,13 @@ Records that only override another plugin's records do not count.
 
 Sources disagree on the low bound of the extended range (`0x000` or `0x001`): trust what xEdit enforces.
 
-**This repository produces header 1.70 whenever the records fit**, so a recipe works on every runtime without
-extra DLLs. Header 1.71 is used only for 2049+ new records, or when the original already has it.
+A plugin stays a full plugin (`conversion = "none"`, with a `reason`) when:
 
-Keep a plugin as a full plugin (`conversion: none`, with a `reason`) when:
-
+- its new records are **numbered outside the range**, even if there are few of them: flagging it as is would
+  truncate their FormIDs to 12 bits, so distinct records would collide;
+- it has **more new records than the range holds**;
 - it adds **new CELL or WRLD records**: a known engine bug crashes the game when such a cell, in a light
-  plugin, is overridden by another mod. SSE Engine Fixes is reported to fix it; until a recipe proves it in
-  game, do not flag;
-- its new records exceed the range, even after compaction;
-- it must be compacted but something we cannot edit names its FormIDs (see below).
+  plugin, is overridden by another mod.
 
 ## Conversion types
 
@@ -42,37 +41,36 @@ The author already ships the plugin ESL-flagged. Nothing to do; the recipe recor
 ### `flag`
 
 The new records already sit in the light range. Only the header flag changes: FormIDs, dependents and assets
-are untouched. This is the safe case. The result is expected to be identical from one machine to another:
-`output_sha256` checks it, until a first recipe has proven it across machines and xEdit versions.
+are untouched. The result is expected to be identical from one machine to another: `output_sha256` checks it.
 
-### `compact`
+A plugin whose records sit below `0x800` also needs header 1.71, so the result needs Skyrim SE 1.6.1130+.
+The recipe's `notes` say so.
 
-The records fit in number but not in place. xEdit renumbers them into the range (*Compact FormIDs for ESL*),
-then the flag is set. Every renumbered record goes into the recipe's CSV map: `old,new` object IDs in hex,
-without the load-order index (e.g. `001A3F,000812`).
+### `none`
 
-Renumbering breaks everything that names those FormIDs. Each item below must follow, or the plugin stays `none`:
+Kept as a full plugin. The `reason` lists every blocker.
 
-| What | Where | Fix |
-|---|---|---|
-| Plugins mastering it (patches) | other mods | load them in xEdit during compaction so their references follow; list them under `affects` |
-| FaceGen | `meshes/actors/character/facegendata/facegeom/<plugin>/<FormID>.nif`, `textures/actors/character/facegendata/facetint/<plugin>/<FormID>.dds` | rename, list under `assets` |
-| Voice | `sound/voice/<plugin>/<voice type>/*_<INFO FormID>_<n>.fuz` | rename, list under `assets` |
-| SEQ | `seq/<plugin>.seq` (start-game-enabled quests) | regenerate in xEdit |
-| Configs naming FormIDs | SPID `_DISTR.ini`, KID `_KID.ini`, Base Object Swapper `_SWAP.ini`, MCM and JSON settings | edit, list under `assets` |
-| Code naming FormIDs | Papyrus `Game.GetFormFromFile(0x…)`, SKSE DLLs | not fixable without source: keep `none` |
+## Why no compaction
 
-### `remap`
+xEdit can renumber a plugin's records into the light range (*Compact FormIDs for ESL*). This repository does
+not, because everything outside the plugin that names those FormIDs would stop matching:
 
-A plugin that is not flagged itself but was rewritten to follow a compacted master. It gets its own hashes.
+| What | Where |
+|---|---|
+| Plugins mastering it (patches) | other mods |
+| FaceGen | `meshes/actors/character/facegendata/facegeom/<plugin>/<FormID>.nif`, `textures/actors/character/facegendata/facetint/<plugin>/<FormID>.dds` |
+| Voice | `sound/voice/<plugin>/<voice type>/*_<INFO FormID>_<n>.fuz` |
+| SEQ | `seq/<plugin>.seq` |
+| Configs | SPID `_DISTR.ini`, KID `_KID.ini`, Base Object Swapper `_SWAP.ini`, MCM and JSON settings |
+| Code | Papyrus `Game.GetFormFromFile(0x…)`, SKSE DLLs |
+| Saves | any existing playthrough |
 
 ## Scope
 
-Recipes target a **new game**. Converting plugins under an existing save, especially compacting them, breaks
-references stored in the save.
+Recipes target a **new game**. Flagging a plugin under an existing save is not covered.
 
 ## Checks before `tested`
 
-1. xEdit loads the converted plugin with its masters and dependents, without errors.
+1. xEdit loads the flagged plugin with its masters, without errors.
 2. The game reaches the main menu, then a new game, with the plugin active.
-3. What the mod adds is there: NPC faces (no dark face), voiced lines, distributed items, MCM.
+3. What the mod adds is there in game.
