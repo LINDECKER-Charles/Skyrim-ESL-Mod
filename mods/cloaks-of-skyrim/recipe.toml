@@ -1,0 +1,91 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+notes = """
+Only the two USSEP patches take the ESL flag: they add no record. Every other plugin adds records numbered
+outside the light range and stays full; compacting them would break the patches that master Cloaks.esp.
+"""
+
+[mod]
+name = "Cloaks of Skyrim"
+author = "NikiNoodles and Nazenn"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/6369"
+
+[source]
+file = "Cloaks of Skyrim SSE - v1.2.1-6369-1-2-1.rar"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/6369?tab=files&file_id=18422"
+version = "1.2.1"
+sha256 = "03ef0b317a28bab42eb226c774e3fda1b3a522f14b0d6c38a53bc2a32d5cbab9"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "Cloaks - Dawnguard.esp"
+path = "01 Cloaks Main Plugin/Cloaks - Dawnguard.esp"
+sha256 = "84011f0a4d514629eda76585bdcbd552d502401a2d5b21175ebf509a5725fb47"
+new_records = 7
+conversion = "none"
+reason = "object IDs 000D62-003502 outside the light range (only FormID compaction would fit them)"
+
+[[plugins]]
+file = "Cloaks - USSEP Patch.esp"
+path = "01 Cloaks Main Plugin/Cloaks - USSEP Patch.esp"
+sha256 = "56019006610897439e700ba77a963df4a9b4c30af15d496be94bd78783f11ddd"
+new_records = 0
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "98ac05a3ba307e3d09b52a3a80a258e218cfa341f523e8392c25a7c4a8beb147"
+reason = "no new records"
+
+[[plugins]]
+file = "Cloaks.esp"
+path = "01 Cloaks Main Plugin/Cloaks.esp"
+sha256 = "5833b1051d6c161966d11dbb9c481a2e25cba41657351daaf3bcc29f13020b33"
+new_records = 400
+conversion = "none"
+reason = "object IDs 000D62-0198B5 outside the light range (only FormID compaction would fit them)"
+
+[[plugins]]
+file = "Cloaks - No Imperial - Dawnguard.esp"
+path = "01 Cloaks No Imperial Plugin/Cloaks - No Imperial - Dawnguard.esp"
+sha256 = "932fe2e98aa77264586148a3958caa13c56e1e4f7a9ba738c5f98a161704857c"
+new_records = 7
+conversion = "none"
+reason = "object IDs 000D62-003502 outside the light range (only FormID compaction would fit them)"
+
+[[plugins]]
+file = "Cloaks - No Imperial.esp"
+path = "01 Cloaks No Imperial Plugin/Cloaks - No Imperial.esp"
+sha256 = "7ae00f867b46cbe0f592241412fa878a649260eabe6d68cc2264bb514923d9bd"
+new_records = 399
+conversion = "none"
+reason = "object IDs 000D62-018DEF outside the light range (only FormID compaction would fit them)"
+
+[[plugins]]
+file = "Cloaks - USSEEP Patch - No Imperial.esp"
+path = "01 Cloaks No Imperial Plugin/Cloaks - USSEEP Patch - No Imperial.esp"
+sha256 = "58ae281a168121e68450255bae671a9f047b6a01dc4a058965479feb82853898"
+new_records = 0
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "bce4929e60c06d5510f1ecbf6b6d34d15f1e3ce1482a1e81e24f7d6e6e9b62f5"
+reason = "no new records"
+
+[[plugins]]
+file = "Cloaks - Player Only - Dawnguard.esp"
+path = "01 Cloaks Player Only Plugin/Cloaks - Player Only - Dawnguard.esp"
+sha256 = "d65742d6e304f51383a30d6c09fb5d3d33d63564891a319d71aa129c2926f353"
+new_records = 6
+conversion = "none"
+reason = "object IDs 002F9A-002F9F outside the light range (only FormID compaction would fit them)"
+
+[[plugins]]
+file = "Cloaks - Player Only.esp"
+path = "01 Cloaks Player Only Plugin/Cloaks - Player Only.esp"
+sha256 = "418d8be90550c4fbde3f646fd2b1acfc000ee3aedfb0e8d5f1b33d1f7907dda0"
+new_records = 399
+conversion = "none"
+reason = "object IDs 000D62-018DEF outside the light range (only FormID compaction would fit them)"
