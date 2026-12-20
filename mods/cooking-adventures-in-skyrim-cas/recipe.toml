@@ -5,8 +5,8 @@ CookingAdventuresInSkyrim.esp (main plugin) stays a full plugin. Its new records
 beyond the light range: only FormID compaction could move them, and that would break patches mastering it,
 files named after its FormIDs (such as the separate "CAS NPC Tintmask Fix" files) and saves. It also adds
 10 new CELL records.
-No ESL version exists on Nexus, from the author or anyone else (checked 2026-12-20).
-The optional plugins listed as flag are not converted yet.
+No ESL version found on Nexus, from the author or anyone else (searched 2026-12-20).
+The optional plugins listed as flag take the ESL flag alone: converted, not yet checked in game.
 """
 
 [mod]
@@ -46,7 +46,9 @@ path = "CAS All in One Installer/[CAS]Implementation.esp"
 sha256 = "13f0f267ff31d47d108e5643c42d4051d76ae23e1c15221ebe4c9eb28c80cfe8"
 new_records = 5
 conversion = "flag"
-status = "pending"
+status = "converted"
+header = "1.70"
+output_sha256 = "93498ab4dbc9bbf8b607c0127aae9a32a026236781cbb709d578684b167c72a4"
 reason = "object IDs 000D61-000D65 already in range for header 1.70"
 
 [[plugins]]
@@ -55,7 +57,9 @@ path = "CAS All in One Installer/[CAS]VanillaMerge.esp"
 sha256 = "bb731b87698f3d27c837da354660e5ff65c7b168a3cba608f284249859f149a9"
 new_records = 0
 conversion = "flag"
-status = "pending"
+status = "converted"
+header = "1.70"
+output_sha256 = "4e686486a1011ec20b035324b05ae1ce5c89b7165e7a3ed427b7d10437570ddf"
 reason = "no new records"
 
 [[plugins]]
@@ -80,7 +84,9 @@ path = "CAS All in One Installer/CACO_Patches/CASCACOPatch.esp"
 sha256 = "c9f2360f21cc160143d5f62a220b693207fba085f3047821919b197af77d3e33"
 new_records = 0
 conversion = "flag"
-status = "pending"
+status = "converted"
+header = "1.70"
+output_sha256 = "75ff388c860c2ee11a6904edba6e662890583fa9ad63d6ad5ed42ffffc6f8fba"
 reason = "no new records"
 
 [[plugins]]
@@ -89,7 +95,9 @@ path = "CAS All in One Installer/CACO_Patches/CASDragonbornCACOPatch.esp"
 sha256 = "ae3777c5ff13c100c849584cbba67edc0354defc4ae55875ab03f9b2873d0b5e"
 new_records = 0
 conversion = "flag"
-status = "pending"
+status = "converted"
+header = "1.70"
+output_sha256 = "0ce2d99d90fcffd299985e62eff0ca9ba096f038e488f4996f54fe4874b09266"
 reason = "no new records"
 
 [[plugins]]
