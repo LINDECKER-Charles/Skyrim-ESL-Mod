@@ -46,8 +46,11 @@ A flagged plugin can still hold new records outside the range for its header: th
 The new records already sit in the light range. Only the header flag changes: FormIDs, dependents and assets
 are untouched. The result is expected to be identical from one machine to another: `output_sha256` checks it.
 
+`python tools/esl.py flag <recipe> --archive <download>` applies it. It sets bit `0x200` of the TES4 record
+flags, and refuses unless the input hash matches and the output differs from the input by that bit alone.
+
 A plugin whose records sit below `0x800` also needs header 1.71, so the result needs Skyrim SE 1.6.1130+.
-The recipe's `notes` say so.
+The recipe's `notes` say so. The tool does not change headers yet: it refuses such a plugin.
 
 ### `none`
 
