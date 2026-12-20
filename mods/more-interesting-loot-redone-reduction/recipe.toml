@@ -1,0 +1,32 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+notes = """
+This is file 0 of the mod. File 1 (Amulets Too, 1.11) is published already ESL-flagged, but it also cuts jewelry
+drops: it is a different setting, not an ESL copy of file 0.
+"""
+
+[mod]
+name = "More Interesting Loot Redone - Reduction"
+author = "alazymodder"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/38127"
+
+[source]
+file = "More Interesting Loot Reborn Reduction-38127-1-0-1594340316.zip"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/38127?tab=files&file_id=149644"
+version = "1.10"
+sha256 = "8033d245bb8b50b562dd4dad0085db5c00ea1054156bd702f466d61d9b5b5164"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "MILR - Loot reduction.esp"
+path = "MILR - Loot reduction.esp"
+sha256 = "12980a08dfa797061c179f55a1f968de161e37708fac9d569c40bcee0441e82d"
+new_records = 1
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "0957eab0da76fc0e4acc48520e43aba6aa2b1d116c8055cfe04611c06f482afc"
+reason = "object IDs 000800-000800 already in range for header 1.70"
