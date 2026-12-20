@@ -22,7 +22,8 @@ Mods belong to their authors. Download them from their page, under their terms.
 2. Open `mods/<slug>/recipe.yaml`, download the exact `source.file` from `mod.url` into `local/downloads/`.
 3. Extract its plugins into `local/original/<slug>/` and check their SHA-256 against the recipe.
 4. Apply the conversion the recipe describes (see [the method](docs/conversion-method.md)), output to
-   `local/converted/<slug>/`, and check `output_sha256`.
+   `local/converted/<slug>/`, and compare it with `output_sha256`. A mismatch with matching inputs points to a
+   different tool version: note it in an issue.
 5. Install the converted folder in MO2 after the original mod ([how](local/README.md#installing-a-conversion-in-mo2)).
 
 A recipe whose hashes do not match was built from another version of the mod: do not apply it.
