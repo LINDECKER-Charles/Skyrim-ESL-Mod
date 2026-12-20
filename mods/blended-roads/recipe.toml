@@ -1,0 +1,44 @@
+#:schema ../../schema/recipe.schema.json
+schema = 1
+notes = """
+The archive has two install options with the same plugin name (00 Blended Roads, 02 REALly Blended ROADS). Both are
+override-only and take the flag: apply the one matching your install. A third-party page (mod 171554) publishes the
+same flagged plugins.
+"""
+
+[mod]
+name = "Blended Roads"
+author = "T4GTR43UM3R"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/8834"
+
+[source]
+file = "Blended Roads-8834-1-7-1586448385.7z"
+url = "https://www.nexusmods.com/skyrimspecialedition/mods/8834?tab=files&file_id=133231"
+version = "1.7"
+sha256 = "4d906431a2219a47819b7fb05157f857dcd0209fc23bf2c86a077aa95b323c44"
+
+[environment]
+game = "1.7.104"
+tools = ["tools/esl.py"]
+
+[[plugins]]
+file = "BlendedRoads.esp"
+path = "00 Blended Roads/BlendedRoads.esp"
+sha256 = "e77a40ef5df1a727d9704c3948a8e928a7785c3d0f31618adb8ee1d0fa94d1b8"
+new_records = 0
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "bb4be68b6fe207a520652e53d67a35439aaa6d4256888ae1832f91a711e697cf"
+reason = "no new records"
+
+[[plugins]]
+file = "BlendedRoads.esp"
+path = "02 REALly Blended ROADS/BlendedRoads.esp"
+sha256 = "3e084364af0625f5125f4854e1279b50f9050a282044b7c9e336be88a92d20ea"
+new_records = 0
+conversion = "flag"
+status = "converted"
+header = "1.70"
+output_sha256 = "7e87fbec4d13053a4c9d2d31d98217b4b5edfc065d343eae8baa755e000452e2"
+reason = "no new records"
