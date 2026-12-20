@@ -3,11 +3,14 @@
 Usage:
     python tools/esl.py inspect <plugin> [<plugin> ...] [--json]
     python tools/esl.py scaffold <archive> --game <SkyrimSE.exe version> [--write]
+    python tools/esl.py flag <recipe.toml> --archive <archive> [--record]
 
 inspect   reports each plugin's header, new records and ESL verdict.
 scaffold  reads a mod archive (zip natively; 7z and rar through bsdtar, built into Windows 10+),
           inspects every plugin in it and prints a recipe. --write saves it to mods/<slug>/recipe.toml.
           Reads Mod Organizer's <archive>.meta and the FOMOD info.xml when present.
+flag      applies a recipe: sets the ESL flag on its `flag` plugins, read from the archive and checked against
+          their sha256, into local/converted/<slug>/<path>. --record marks them converted in the recipe.
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import tomllib
 import zipfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path, PurePosixPath
@@ -370,6 +374,77 @@ def scaffold(archive: Path, game: str) -> tuple[str, str]:
     return slugify(src.mod_name), "\n".join(lines) + "\n"
 
 
+# --------------------------------------------------------------------------- flagging
+
+
+def set_light_flag(data: bytes) -> bytes:
+    """The ESL flag alone: bit 0x200 of the TES4 record flags. Nothing else in the file moves."""
+    rtype, size, flags, form_id, _, _ = RECORD_HEADER.unpack_from(data, 0)
+    if rtype != b"TES4":
+        raise ToolError("not a plugin: missing TES4 header")
+    flagged = bytearray(data)
+    struct.pack_into("<I", flagged, 8, flags | FLAG_LIGHT)
+    return bytes(flagged)
+
+
+@dataclass
+class FlagResult:
+    path: str
+    output: Path
+    header: str
+    output_sha256: str
+
+
+def flag_recipe(recipe_path: Path, archive: Path, out_root: Path) -> list[FlagResult]:
+    """Apply a recipe's `flag` plugins: check each input hash, set the flag, check the result, compare with the
+    recorded output_sha256 when the recipe has one."""
+    recipe = tomllib.loads(recipe_path.read_text(encoding="utf-8"))
+    wanted = [p for p in recipe["plugins"] if p["conversion"] == "flag"]
+    if not wanted:
+        raise ToolError(f"{recipe_path}: no plugin to flag")
+    members = {name.replace("\\", "/"): data for name, data in read_members(archive, PLUGIN_SUFFIXES).items()}
+    results = []
+    for plugin in wanted:
+        data = members.get(plugin["path"])
+        if data is None:
+            raise ToolError(f"{plugin['path']}: not in {archive.name}")
+        if hashlib.sha256(data).hexdigest() != plugin["sha256"]:
+            raise ToolError(f"{plugin['path']}: sha256 differs from the recipe: another version of the mod")
+        before = inspect_bytes(plugin["file"], data)
+        if before.verdict != "flag":
+            raise ToolError(f"{plugin['path']}: verdict {before.verdict} ({before.reason}), the ESL flag alone is not enough")
+        flagged = set_light_flag(data)
+        changed = [i for i, (a, b) in enumerate(zip(data, flagged)) if a != b]
+        after = inspect_bytes(plugin["file"], flagged)
+        if len(flagged) != len(data) or changed != [9] or after.verdict != "light" or after.records != before.records:
+            raise ToolError(f"{plugin['path']}: flagged output failed its self-check")
+        recorded = plugin.get("output_sha256")
+        if recorded and recorded != after.sha256:
+            raise ToolError(f"{plugin['path']}: output sha256 {after.sha256} differs from the recipe's {recorded}")
+        output = out_root / recipe_path.parent.name / plugin["path"]
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(flagged)
+        results.append(FlagResult(plugin["path"], output, after.header_version, after.sha256))
+    return results
+
+
+def record_results(recipe_path: Path, results: list[FlagResult]) -> None:
+    """Mark flagged plugins converted in the recipe, with their header and output hash. Text edit: comments stay."""
+    blocks = recipe_path.read_text(encoding="utf-8").split("\n[[plugins]]\n")
+    by_path = {r.path: r for r in results}
+    for i, block in enumerate(blocks[1:], start=1):
+        path = tomllib.loads(block)["path"]
+        result = by_path.get(path)
+        if result is None or 'status = "pending"' not in block:
+            continue
+        blocks[i] = block.replace(
+            'status = "pending"',
+            f'status = "converted"\nheader = "{result.header}"\noutput_sha256 = "{result.output_sha256}"',
+            1,
+        )
+    recipe_path.write_text("\n[[plugins]]\n".join(blocks), encoding="utf-8", newline="\n")
+
+
 # --------------------------------------------------------------------------- CLI
 
 
@@ -397,9 +472,22 @@ def main(argv: list[str] | None = None) -> int:
     p_scaffold.add_argument("--game", required=True, help="SkyrimSE.exe version, e.g. 1.6.1170")
     p_scaffold.add_argument("--write", action="store_true", help="save to mods/<slug>/recipe.toml (never overwrites)")
 
+    p_flag = sub.add_parser("flag", help="apply a recipe: ESL-flag its `flag` plugins")
+    p_flag.add_argument("recipe", type=Path)
+    p_flag.add_argument("--archive", required=True, type=Path, help="the download named in source.file")
+    p_flag.add_argument("--out", type=Path, default=REPO_ROOT / "local" / "converted", help="default: local/converted")
+    p_flag.add_argument("--record", action="store_true", help="mark the plugins converted in the recipe")
+
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")  # UTF-8 and LF, whatever the console
     try:
+        if args.command == "flag":
+            results = flag_recipe(args.recipe, args.archive, args.out)
+            for r in results:
+                print(f"{r.path}\n  -> {r.output}\n  header {r.header}  sha256 {r.output_sha256}")
+            if args.record:
+                record_results(args.recipe, results)
+            return 0
         if args.command == "inspect":
             reports = [inspect(p) for p in args.plugins]
             if args.json:
@@ -417,7 +505,7 @@ def main(argv: list[str] | None = None) -> int:
             target.parent.mkdir(parents=True)
             target.write_text(recipe, encoding="utf-8", newline="\n")
             print(target.relative_to(REPO_ROOT).as_posix())
-    except (OSError, ToolError) as exc:
+    except (OSError, ToolError, tomllib.TOMLDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     return 0
